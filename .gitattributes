@@ -1,0 +1,17 @@
+* text=auto
+*.cs text eol=lf
+*.xaml text eol=lf
+*.ps1 text eol=crlf
+*.txt text eol=crlf
+*.ico binary
+*.dll binary
+*.zip binary
+vendor/*.js -text
+vendor/*.css -text
+# Preserve the original embedded resources and their exact byte sequences.
+About.cs -text
+About.xaml -text
+Main.xaml -text
+Terminal.html -text
+THIRD-PARTY-NOTICES.txt -text
+LICENSE text eol=crlf

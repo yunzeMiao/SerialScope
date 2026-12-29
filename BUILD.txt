@@ -1,0 +1,59 @@
+﻿SerialScope 2.0.1    Windows x64 构建与回归检查
+──────────────────────────────────────────────────
+将整个源码包解压到本地可写目录。使用 Windows 10 / 11 x64、.NET Framework 4.8、
+WPF 与允许执行本地构建脚本的 PowerShell。建议在 Windows 11 上构建和运行。
+构建在本机完成，使用 Framework64 自带的 C# 5 编译器。无需 Visual Studio、Node 或在线还原。
+
+在包含 build.ps1 的目录中运行
+
+    .\build.ps1
+    .\check.ps1
+
+也可指定新建的输出目录
+
+    .\build.ps1 -Destination .\release
+
+默认产物在 bin。请保留 SerialScope.exe 同级的三个 DLL、使用说明、LICENSE 和第三方声明。
+编译器不会注入代码签名。若组织需要签名或内部审批，请按所在公司的软件发布流程处理。
+
+自测与边界
+• check.ps1 在 test-data 中生成两个测试程序及样本。请使用全新的测试目录。
+  测试包含 WPF 事件、串口模拟器、拆包、HEX、日志命名、写入分段、回看、主题与命令树，
+  以及协议解析、X/Y/ZMODEM 内存对传、脚本、工作区、按键与粘贴保护。
+  快速命令树覆盖宽内容下的双击展开、收起、手动横向滚动和上下导航。
+  不需要真实串口或联网。退出码为零表示脚本完成。测试需交互式 Windows 桌面。
+• 真实 SSH 登录、端口转发、文件传输与 WebView2 渲染需配置额外的受控环境验证。
+  测试时请使用隔离的服务和模拟数据。不要在真实设备上盲跑发送脚本。
+• 源码和运行包均不附命令库、工作区、私钥、登录配置、日志或构建缓存。
+  应用首次运行时使用独立空白配置。程序内可手动导入 .qblx 或命令 JSON。
+
+源文件索引
+• Main.xaml、App.cs、Sessions.cs、SplitView.cs、ProfileEdit.cs、Workspace*.cs 负责主界面和会话。
+• Capture.cs、Log*.cs、Patterns.cs、BytePreview.cs 负责串口收发、日志、搜索和筛选。
+• Command*.cs、Composer.cs、Sequence.cs 负责命令库、批量发送及可预览的调试脚本。
+• Endpoint.cs、Connections.cs、ConPty.cs、Terminal*.cs 和 Terminal.html 负责终端和本地进程。
+• KeyTools.cs、LoginTemplates.cs、TunnelPanel.cs、LegacyTerminal.cs 与 SftpBrowser.cs 处理连接工具。
+• SerialTransferDialog.cs、XyModem.cs、ZModem.cs 处理串口文件传输。
+• compiler.ps1 集中管理资源和编译参数，*Checks.cs 仅参与 check.ps1，发行版不编入测试入口。
+
+依赖与来源
+• vendor 中含 Microsoft.Web.WebView2 1.0.4402.50 的 net462 Core/Wpf 和 x64 Loader。
+  交互终端在本机运行时还需 Microsoft Edge WebView2 Runtime。
+  https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4402.50
+• 嵌入的终端组件为 @xterm/xterm 6.0.0、@xterm/addon-fit 0.11.0、@xterm/addon-search 0.16.0。
+  https://github.com/xtermjs/xterm.js
+  脚本和样式是本地嵌入资源。第三方许可见 THIRD-PARTY-NOTICES.txt。
+• Windows OpenSSH、Windows PowerShell、CMD、WSL、ftp.exe 和 mstsc.exe 由目标系统提供。
+  程序通过系统路径启动它们。SSH 使用现有客户端执行协商及身份验证。
+  https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview
+  https://learn.microsoft.com/en-us/windows/console/creating-a-pseudoconsole-session
+  https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/security
+  https://xtermjs.org/docs/guides/security/
+  https://man.openbsd.org/ssh.1
+  https://man.openbsd.org/ssh_config.5
+• 功能对照和迁移参考
+  https://www.xshell.com/en/xshell-all-features/
+  https://www.xshell.com/docs/Xshell8_manual.pdf
+  https://wiki.zubax.com/public/development/XMODEMYMODEM-protocol-reference
+  https://github.com/TeraTermProject/teraterm/wiki/ZMODEM-Protocol
+  https://github.com/FGasper/zmodemjs   仅用于互通测试
